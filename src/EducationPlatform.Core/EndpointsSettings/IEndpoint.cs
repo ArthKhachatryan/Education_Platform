@@ -1,0 +1,6 @@
+namespace EducationPlatform.Core.EndpointsSettings;
+
+public interface IEndpoint
+{
+    void MapEndpoint(IEndpointRouteBuilder app);
+}

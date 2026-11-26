@@ -1,0 +1,155 @@
+# root = true: stop searching for other .editorconfig files in parent folders
+root = true
+
+
+# ============================================================
+# All files
+# ============================================================
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+# end_of_line is not set on purpose: let Git decide (core.autocrlf) to avoid Windows/Linux conflicts
+
+
+# ============================================================
+# Project and data files: 2-space indent
+# ============================================================
+[*.{csproj,props,targets,xml,json,yml,yaml}]
+indent_size = 2
+
+# In Markdown, trailing spaces can be meaningful (line breaks)
+[*.md]
+trim_trailing_whitespace = false
+
+
+# ============================================================
+# C#
+# ============================================================
+[*.cs]
+
+# ---------- Using directives ----------
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# ---------- Formatting ----------
+# Opening brace { always on a new line (Allman style)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Case contents are indented inside switch
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# ---------- Code style ----------
+# this. is not required
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+
+# int instead of Int32, string instead of String
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+
+# var only when the type is obvious from the right side (new Foo(), a cast)
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+# Always use braces with if/for/while
+csharp_prefer_braces = true:suggestion
+
+# File-scoped namespace (namespace Foo;). Requires C# 10 / .NET 6+.
+# If the project is older, change to block_scoped
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Always write the access modifier explicitly (private, public, ...)
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion
+
+# readonly for fields that do not change after the constructor
+dotnet_style_readonly_field = true:suggestion
+
+
+# ---------- Naming ----------
+# Interfaces: IName
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = begins_with_i
+dotnet_naming_rule.interfaces_start_with_i.severity = warning
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+# Private fields: _camelCase
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel_case
+dotnet_naming_rule.private_fields_underscore.severity = suggestion
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+# Types, methods, properties: PascalCase
+dotnet_naming_rule.public_members_pascal_case.symbols = public_symbols
+dotnet_naming_rule.public_members_pascal_case.style = pascal_case_style
+dotnet_naming_rule.public_members_pascal_case.severity = warning
+
+dotnet_naming_symbols.public_symbols.applicable_kinds = class, struct, enum, property, method, event, delegate
+dotnet_naming_symbols.public_symbols.applicable_accessibilities = public, internal, protected, protected_internal
+
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+
+# ---------- Analyzer rule severities ----------
+# Unused using directives
+dotnet_diagnostic.IDE0005.severity = suggestion
+
+# Method does not use this, can be made static
+dotnet_diagnostic.CA1822.severity = suggestion
+
+# ConfigureAwait: not needed for console apps and ASP.NET Core
+dotnet_diagnostic.CA2007.severity = none
+
+# Possible null dereference: treat as an error
+dotnet_diagnostic.CS8602.severity = error
+
+# Using directives go outside the namespace (Program.cs has no namespace, so this keeps all files consistent)
+csharp_using_directive_placement = outside_namespace:suggestion
+
+
+# ---------- StyleCop: align defaults with the conventions above ----------
+# Usings outside the namespace (see csharp_using_directive_placement)
+dotnet_diagnostic.SA1200.severity = none
+
+# No "this." prefix (see dotnet_style_qualification_for_*)
+dotnet_diagnostic.SA1101.severity = none
+
+# Private fields use the _camelCase prefix (see naming rules above)
+dotnet_diagnostic.SA1309.severity = none
+
+# No copyright file headers in this project
+dotnet_diagnostic.SA1633.severity = none
+
+# XML documentation is not generated, so the XML-comment notice is noise
+dotnet_diagnostic.SA0001.severity = none
+
+# Do not require XML documentation comments (SA0001 is off, so the IDE and dotnet format would report these while the build would not)
+dotnet_diagnostic.SA1600.severity = none
+dotnet_diagnostic.SA1601.severity = none
+dotnet_diagnostic.SA1602.severity = none
+
+
+# ============================================================
+# Feature slices: one file holds the endpoint and its handler
+# ============================================================
+[Education_platform.Core/Features/**.cs]
+dotnet_diagnostic.SA1402.severity = none
+dotnet_diagnostic.SA1649.severity = none

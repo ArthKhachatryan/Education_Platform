@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="EducationPlatform.Domain/EducationPlatform.Domain.csproj" Id="04faa0f3-5b95-432f-b733-8667ac0908eb" />
+  <Project Path="EducationPlatform.Infrastructure/EducationPlatform.Infrastructure.csproj" Id="52ac7393-e051-45ba-a361-d5df1e3adec7" />
+  <Project Path="Education_platform.Core/EducationPlatform.Core.csproj" />
+</Solution>

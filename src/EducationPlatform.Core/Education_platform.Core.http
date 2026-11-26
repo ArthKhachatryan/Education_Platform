@@ -1,0 +1,6 @@
+@Education_platform.Core_HostAddress = http://localhost:5146
+
+POST {{Education_platform.Core_HostAddress}}/api/lessons
+Accept: application/json
+
+###
