@@ -4,5 +4,6 @@
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="Serilog.Exceptions" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+    <ProjectReference Include="..\EducationPlatform.Domain\EducationPlatform.Domain.csproj" />
   </ItemGroup>
 </Project>
